@@ -44,7 +44,7 @@ function materialStyle(distance: number, realm: Realm): CSSProperties {
   return {
     transform: near
       ? "translate3d(0, 0, 24px)"
-      : `translate3d(0, ${156 + (distance - 1) * 44}px, ${-distance * 36}px)`,
+      : `translate3d(0, ${148 + (distance - 1) * 32}px, ${-distance * 24}px)`,
     opacity: near ? 1 : 0.72,
     background: near
       ? "color-mix(in oklab, white 92%, transparent)"
@@ -316,7 +316,7 @@ export function Switchboard() {
     const index = windowStart + offset;
     return { hop, index, distance: Math.abs(index - focus) };
   });
-  const stageHeight = planes.length ? 164 + Math.max(0, planes.length - 1) * 44 : 0;
+  const stageHeight = planes.length ? 156 + Math.max(0, planes.length - 1) * 32 : 0;
   const nearHop = planes.find((plane) => plane.distance === 0)?.hop;
   const nearNode = nearHop ? nodeById[nearHop.node] : null;
   const truth = nearNode
