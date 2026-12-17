@@ -317,11 +317,6 @@ export function Switchboard() {
     return { hop, index, distance: Math.abs(index - focus) };
   });
   const stageHeight = planes.length ? 156 + Math.max(0, planes.length - 1) * 32 : 0;
-  const nearHop = planes.find((plane) => plane.distance === 0)?.hop;
-  const nearNode = nearHop ? nodeById[nearHop.node] : null;
-  const truth = nearNode
-    ? `${plainName[nearHop!.node]}. ${realmLabel(nearNode.realm)}. ${nearHop!.caption}`
-    : "Nothing is running yet. The question is still on the phone.";
 
   return (
     <main className="min-h-dvh overflow-x-hidden text-fg" data-material={material}>
